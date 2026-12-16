@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Posty TikTok callback</title>
+<style>body{font:1rem system-ui;max-width:48rem;margin:3rem auto;padding:1rem}textarea{width:100%;min-height:5rem;overflow-wrap:anywhere}</style>
+</head><body><h1>TikTok authorisation callback</h1>
+<p>Copy the code and state to your local token setup. Compare state with the value saved before authorising. Keep both private and close this page when finished. This page makes no API calls and stores nothing.</p>
+<label for="code">Code</label><textarea id="code" readonly></textarea>
+<label for="state">State</label><textarea id="state" readonly></textarea>
+<p id="status" role="status"></p>
+<script>
+const parameters = new URLSearchParams(location.search);
+document.getElementById('code').value = parameters.get('code') || '';
+document.getElementById('state').value = parameters.get('state') || '';
+document.getElementById('status').textContent = parameters.has('error')
+  ? 'Authorisation error: ' + parameters.get('error')
+  : parameters.has('code') ? 'Code received. Verify state before exchanging it.' : 'No authorisation code received.';
+</script></body></html>
+
